@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>小米外场自动化测试工具 · 界面预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; padding:24px; background:#f4f5f7; font:13px/1.5 'Microsoft YaHei','PingFang SC',sans-serif; color:#1f2329; }
+    .wrap { max-width:1240px; margin:0 auto; background:#f4f5f7; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,.08); padding:14px; }
+    .topbar { background:#fff; border:1px solid #e5e6eb; border-radius:8px; padding:12px 18px; display:flex; align-items:center; gap:16px; margin-bottom:12px; }
+    .topbar .title { font-size:16px; font-weight:700; }
+    .topbar .tag { font-weight:600; color:#d23b2e; }
+    .main { display:flex; gap:12px; }
+    .left { width:420px; }
+    .card { background:#fff; border:1px solid #e5e6eb; border-radius:8px; margin-bottom:12px; padding:12px; }
+    .card h3 { margin:0 0 10px; font-size:13px; color:#4e5969; }
+    .row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+    .row label { width:80px; color:#555; font-size:12px; }
+    input, select, textarea { border:1px solid #d9dade; border-radius:6px; padding:5px 8px; font-size:12px; background:#fff; flex:1; }
+    textarea { height:56px; resize:none; }
+    .chk { gap:16px; }
+    .btn { background:#ff6a00; color:#fff; border:none; border-radius:6px; padding:7px 16px; font-weight:600; cursor:pointer; }
+    .btn2 { background:#fff; color:#1f2329; border:1px solid #d9dade; }
+    .right { flex:1; background:#fff; border:1px solid #e5e6eb; border-radius:8px; overflow:hidden; display:flex; flex-direction:column; }
+    .tabs { display:flex; border-bottom:1px solid #e5e6eb; }
+    .tab { padding:9px 18px; color:#6b7280; cursor:pointer; }
+    .tab.active { color:#ff6a00; border-bottom:2px solid #ff6a00; font-weight:600; }
+    .console { flex:1; background:#1e2128; color:#d7dae0; padding:12px; font:12px/1.7 Consolas,monospace; overflow:auto; }
+    .console .ok { color:#67c23a; }
+    .console .err { color:#f56c6c; }
+    .bottom { display:flex; align-items:center; gap:12px; margin-top:12px; background:#fff; border:1px solid #e5e6eb; border-radius:8px; padding:10px 14px; }
+    .progress { flex:1; height:14px; border:1px solid #e5e6eb; border-radius:7px; background:#fff; position:relative; }
+    .progress i { display:block; width:20%; height:100%; background:#ff6a00; border-radius:6px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="title">📶 小米外场自动化测试工具 v1.1</div>
+    <div>测试设备：</div>
+    <select><option>Xiaomi 15 Pro (a1b2c3d4)  [Android 15 / HyperOS 2.0]</option></select>
+    <button class="btn2">🔄 刷新设备</button>
+    <div class="tag">● 已连接 1 台</div>
+    <div style="flex:1;text-align:right;color:#888;font-size:12px;">QXDM：QXDM5 / QUTS Python API（推荐）</div>
+  </div>
+
+  <div class="main">
+    <div class="left">
+      <div class="card">
+        <h3>① 目标号码</h3>
+        <textarea>10086
+10010</textarea>
+        <div class="row"><label>取号方式：</label><select><option>轮询</option></select></div>
+      </div>
+      <div class="card">
+        <h3>② 执行动作与循环</h3>
+        <div class="row"><label><input type="checkbox" checked> 启用独立用例模式</label></div>
+        <div class="row chk"><label><input type="checkbox" checked> 自动打电话</label><label><input type="checkbox" checked> 自动发短信</label></div>
+        <div class="row"><label>动作顺序：</label><select><option>先电话后短信</option></select></div>
+        <table style="width:100%;font-size:12px;border-collapse:collapse;margin:8px 0;" border="1" bordercolor="#e5e6eb">
+          <tr style="background:#fafafa"><th>启用</th><th>号码</th><th>打电话</th><th>发短信</th><th>重复</th><th>短信内容</th></tr>
+          <tr><td align="center"><input type="checkbox" checked></td><td>10086</td><td align="center"><input type="checkbox" checked></td><td align="center"><input type="checkbox"></td><td>2</td><td></td></tr>
+          <tr><td align="center"><input type="checkbox" checked></td><td>10010</td><td align="center"><input type="checkbox"></td><td align="center"><input type="checkbox" checked></td><td>1</td><td>case msg {idx}</td></tr>
+        </table>
+        <div class="row"><label>循环次数：</label><input value="50"></div>
+        <div class="row"><label>每轮间隔：</label><input value="10 秒"></div>
+      </div>
+      <div class="card">
+        <h3>⑤ 结果与取证</h3>
+        <div class="row"><label>输出目录：</label><input value="D:\XMFieldAuto_Results"></div>
+        <label><input type="checkbox" checked> 失败时自动抓截图 + logcat</label>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="tabs">
+        <div class="tab active">运行日志</div>
+        <div class="tab">结果明细</div>
+        <div class="tab">QXDM 抓 Log</div>
+        <div class="tab">使用说明</div>
+      </div>
+      <div class="console">
+        <div>[14:30:12] <span class="ok">✔ 发现 1 台可用设备：Xiaomi 15 Pro ... [Android 15 / HyperOS 2.0]</span></div>
+        <div>[14:30:15] 正在启动 QXDM 抓取…</div>
+        <div>[14:30:18] [QXDM] 匹配到 Diag 端口 COM12</div>
+        <div>[14:30:20] QXDM 抓取已就绪</div>
+        <div>[14:30:20] ───── 第 1 轮 / 目标 10086 ─────</div>
+        <div>[14:30:21] [拨号] 已呼出 10086，等待接通（最长 30s）</div>
+        <div>[14:30:26] [拨号] 等待中… 当前状态：telecom=ACTIVE, callState=2, audioInCall=True</div>
+        <div>[14:30:26] [拨号] 已接通（4.8s），保持 15s</div>
+        <div>[14:30:41] <span class="ok">✔ 通话成功：接通4.8s后保持15.0s；记录[OUTGOING/15s]</span></div>
+        <div>[14:30:45] [短信] 已点击发送按钮 @(986, 1842)</div>
+        <div>[14:30:48] <span class="ok">✔ 短信成功：已发送（1条分片）</span></div>
+        <div>[14:30:49] [QXDM] 已保存 round_0001_10086.hdf</div>
+        <div>[14:30:49] 等待 10s 后进入下一轮…</div>
+        <div>[14:30:59] ───── 第 2 轮 / 目标 10010 ─────</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <button class="btn">▶  开始自动化测试</button>
+    <button class="btn2">⏸ 暂停</button>
+    <button class="btn2">⏹ 停止</button>
+    <div class="progress"><i></i></div>
+    <div style="color:#888;font-size:12px;">3/50 轮</div>
+    <button class="btn2">📂 打开结果目录</button>
+  </div>
+</div>
+</body>
+</html>

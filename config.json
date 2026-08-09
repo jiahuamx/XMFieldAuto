@@ -1,0 +1,37 @@
+{
+  "task": {
+    "serial": "",
+    "numbers": [
+      "10086"
+    ],
+    "number_mode": "轮询",
+    "do_call": true,
+    "do_sms": true,
+    "action_order": "先电话后短信",
+    "loops": 10,
+    "interval_sec": 10,
+    "interval_random": 0,
+    "ring_timeout": 30,
+    "hold_seconds": 15,
+    "call_use_ui": false,
+    "sim_slot": -1,
+    "sms_body": "XMFieldAuto 自动化测试短信 {idx} @{time}",
+    "sms_method": "auto",
+    "sms_verify": true,
+    "log_per_round": true,
+    "capture_on_fail": true,
+    "out_root": "./Results"
+  },
+  "qxdm": {
+    "enabled": true,
+    "backend": "auto",
+    "dmc_file": "",
+    "out_dir": "./Results",
+    "com_port": 0,
+    "visible": true,
+    "log_ext": "hdf",
+    "quts_py_path": "",
+    "mdlog_mask": ""
+  },
+  "extra": {}
+}

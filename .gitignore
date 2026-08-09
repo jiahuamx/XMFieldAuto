@@ -1,0 +1,30 @@
+# ===== 构建 / 打包产物 =====
+build/
+dist/
+release/
+*.spec
+__pycache__/
+*.pyc
+
+# ===== 运行产物（含设备信息/日志，勿上传）=====
+LOG/
+Results/
+*.hdf
+crash.log
+run.log
+
+# ===== 内置 adb 二进制（体积大，运行前自行放入 dist_extra/platform-tools/）=====
+dist_extra/platform-tools/*.exe
+dist_extra/platform-tools/*.dll
+app.ico
+
+# ===== 测试快照 =====
+tests/snapshot.log
+tests/__pycache__/
+
+# ===== 系统 / 编辑器 =====
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

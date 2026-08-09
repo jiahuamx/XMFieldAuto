@@ -1,0 +1,6 @@
+# 此目录用于放置 Android platform-tools 二进制：
+#   adb.exe
+#   AdbWinApi.dll
+#   AdbWinUsbApi.dll
+# 从 https://developer.android.com/tools/releases/platform-tools 下载后解压到此目录即可。
+# 这些二进制文件不纳入版本库（体积大、且需随平台更新），请自行放入。
